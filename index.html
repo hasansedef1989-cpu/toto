@@ -32,143 +32,64 @@ textarea{width:100%;height:110px;background:#1e1e1e;color:#fff;border:1px solid 
 </head>
 <body>
 <header><div class="logo">Toto<span>Analizlerim</span></div><span style="font-size:11px;color:#aaa">Pro</span></header>
-
 <div id="p1" class="pg act">
-  <div class="bx fb"><div>Kolon: <b id="c1">0</b></div><div>Tutar: <b id="c2">0 TL</b></div><div>Maç: <b id="c3">0/15</b></div></div>
-  <div class="bx">
-    <div class="g3" style="font-size:11px;color:#aaa;text-align:center">
-      <div>Bütçe (TL)<input type="number" id="mb" class="in" value="128"></div>
-      <div>Min X<input type="number" id="mx" class="in" value="3"></div>
-      <div>Min Sürpriz<input type="number" id="ms" class="in" value="2"></div>
-    </div>
-    <button class="bt bl" onclick="analiz()">⚡ Filtre & Bütçeye Göre Üret</button>
-    <button class="bt gr" onclick="kaydet()">💾 Kuponu Kaydet</button>
-  </div>
-  <div id="lst"></div>
-  <button class="bt rd" onclick="sifirla()">🗑️ Sıfırla</button>
+<div class="bx fb"><div>Kolon: <b id="c1">0</b></div><div>Tutar: <b id="c2">0 TL</b></div><div>Maç: <b id="c3">0/15</b></div></div>
+<div class="bx"><div class="g3" style="font-size:11px;color:#aaa;text-align:center"><div>Bütçe<input type="number" id="mb" class="in" value="128"></div><div>Min X<input type="number" id="mx" class="in" value="3"></div><div>Min Sürpriz<input type="number" id="ms" class="in" value="2"></div></div><button class="bt bl" onclick="analiz()">⚡ Filtre & Bütçeye Göre Üret</button><button class="bt gr" onclick="kaydet()">💾 Kuponu Kaydet</button></div>
+<div id="lst"></div><button class="bt rd" onclick="sifirla()">🗑️ Sıfırla</button>
 </div>
-
 <div id="p2" class="pg">
-  <div class="bx">
-    <h4 style="margin-bottom:5px">1. Hazır Program İndir</h4>
-    <div style="display:flex;gap:5px">
-      <button class="bt gr" onclick="yukle(25)">📥 25. Hafta</button>
-      <button class="bt or" onclick="yukle(24)">📥 24. Hafta</button>
-    </div>
-  </div>
-  <div class="bx">
-    <h4 style="margin-bottom:5px">2. Dışarıdan Liste Yapıştır</h4>
-    <textarea id="txt" placeholder="15 maçı ve oranları/yüzdeleri yapıştırın..."></textarea>
-    <button class="bt bl" onclick="aktar()">🤖 Tabloya Aktar</button>
-  </div>
+<div class="bx"><h4 style="margin-bottom:5px">1. Hazır Program İndir</h4><div style="display:flex;gap:5px"><button class="bt gr" onclick="yukle(25)">📥 Yeni Hafta</button><button class="bt or" onclick="yukle(24)">📥 Mevcut Hafta</button></div></div>
+<div class="bx"><h4 style="margin-bottom:5px">2. Dışarıdan Liste Yapıştır</h4><textarea id="txt" placeholder="15 maçı ve oranları yapıştırın..."></textarea><button class="bt bl" onclick="aktar()">🤖 Tabloya Aktar</button></div>
 </div>
-
-<div id="p3" class="pg">
-  <div class="bx fb"><div>Biten: <b id="rd">0/15</b></div><span>Sonuçları seçin</span></div>
-  <div id="slst"></div>
-  <button class="bt rd" onclick="D.forEach(x=>x.s='');sv();cizS()">Sonuçları Temizle</button>
-</div>
-
-<div id="p4" class="pg">
-  <div class="bx">
-    <div style="font-size:12px;color:#aaa">Haftalık İkramiye Havuzu (TL)</div>
-    <input type="number" id="hv" class="in" value="15000000" oninput="ikr()">
-    <select id="zr" class="in" style="margin-top:6px;color:#fff" onchange="ikr()">
-      <option value="k">Kolay Hafta (Favoriler)</option>
-      <option value="n" selected>Normal Hafta</option>
-      <option value="s">Sürpriz Hafta</option>
-    </select>
-  </div>
-  <div class="bx" id="ikrs"></div>
-</div>
-
+<div id="p3" class="pg"><div class="bx fb"><div>Biten: <b id="rd">0/15</b></div><span>Sonuçları seçin</span></div><div id="slst"></div><button class="bt rd" onclick="D.forEach(x=>x.s='');sv();cizS()">Sonuçları Temizle</button></div>
+<div id="p4" class="pg"><div class="bx"><div style="font-size:12px;color:#aaa">İkramiye Havuzu (TL)</div><input type="number" id="hv" class="in" value="15000000" oninput="ikr()"><select id="zr" class="in" style="margin-top:6px;color:#fff" onchange="ikr()"><option value="k">Kolay Hafta</option><option value="n" selected>Normal Hafta</option><option value="s">Sürpriz Hafta</option></select></div><div class="bx" id="ikrs"></div></div>
 <div id="p5" class="pg"><div id="klst"></div></div>
-
-<div class="mn">
-  <button class="on" onclick="gt(1,this)">📝<br>Oluştur</button>
-  <button onclick="gt(2,this)">📥<br>Bülten</button>
-  <button onclick="gt(3,this)">⚽<br>Sonuç</button>
-  <button onclick="gt(4,this)">💰<br>İkramiye</button>
-  <button onclick="gt(5,this)">🏆<br>Kuponlar</button>
-</div>
+<div class="mn"><button class="on" onclick="gt(1,this)">📝<br>Oluştur</button><button onclick="gt(2,this)">📥<br>Bülten</button><button onclick="gt(3,this)">⚽<br>Sonuç</button><button onclick="gt(4,this)">💰<br>İkramiye</button><button onclick="gt(5,this)">🏆<br>Kuponlar</button></div>
 <script>
 const H24=[["Aston Villa - Leeds",50,30,20,"1"],["Everton - Sunderland",55,30,15,""],["Fulham - Brighton",19,29,52,""],["Ipswich - Brentford",11,25,64,""],["Tottenham - Bournemouth",52,28,20,""],["Hull City - Liverpool",18,29,53,""],["Newcastle - Man. City",22,26,52,""],["Coventry - Chelsea",10,16,74,""],["Man. Utd - Nottingham",60,24,16,""],["Crystal Palace - Arsenal",6,17,77,""],["Club Brugge - Charleroi",77,17,6,"X"],["Kortrijk - Cercle Brugge",25,33,42,""],["Standard Liege - Union SG",14,27,59,""],["KAA Gent - Antwerp",66,23,11,""],["Mechelen - Zulte Waregem",37,30,33,""]];
 const H25=[["Hull City - Leeds",37,29,34,""],["Tottenham - Brighton",46,33,22,""],["Everton - Man. City",4,21,76,""],["Coventry - Brentford",20,34,46,""],["Crystal Palace - Bournemouth",57,23,20,""],["Fulham - Arsenal",2,6,93,""],["Man. Utd - Sunderland",55,22,23,""],["Newcastle - Nottingham",86,7,8,""],["Aston Villa - Liverpool",38,30,32,""],["Ipswich - Chelsea",4,15,81,""],["Benfica - Sporting",67,16,18,""],["Swansea - QPR",63,33,4,""],["Watford - Wolves",32,29,39,""],["Birmingham - Cardiff",81,14,4,""],["Southampton - West Ham",47,26,27,""]];
-let D=JSON.parse(localStorage.getItem('ta8'))||Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:''}));
-const sv=()=>localStorage.setItem('ta8',JSON.stringify(D));
+let D=JSON.parse(localStorage.getItem('ta10'))||Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:''}));
+const sv=()=>localStorage.setItem('ta10',JSON.stringify(D));
 const sr=a=>a.sort((x,y)=>({'1':1,'X':2,'2':3}[x]-{'1':1,'X':2,'2':3}[y]));
-
 function yukle(h){D=(h===25?H25:H24).map((x,i)=>({n:i+1,a:x[0],o:[x[1],x[2],x[3]],p:[],s:x[4]||''}));sv();ciz();cizS();gt(1,document.querySelector('.mn button'))}
 function ciz(){
-  let h='',k=1,d=0;
-  D.forEach((m,i)=>{
-    if(m.p.length){d++;k*=m.p.length}
-    h+=`<div class="bx"><div style="display:flex;gap:5px;margin-bottom:5px"><b style="background:#333;padding:3px 7px;border-radius:4px;font-size:12px">${m.n}</b><input class="ti" value="${m.a}" placeholder="Ev - Dep" oninput="D[${i}].a=this.value;sv()"></div><div class="g3">${['1','X','2'].map((s,j)=>`<div><input type="number" class="oi" value="${m.o[j]}" placeholder="${s}" oninput="D[${i}].o[${j}]=this.value;sv()"><button class="pb ${m.p.includes(s)?'on':''}" onclick="tg(${i},'${s}')">${s}</button></div>`).join('')}</div></div>`;
-  });
-  document.getElementById('lst').innerHTML=h;
-  document.getElementById('c3').innerText=d+'/15';
-  document.getElementById('c1').innerText=d?k.toLocaleString('tr-TR'):0;
-  document.getElementById('c2').innerText=d?(k*2).toLocaleString('tr-TR')+' TL':'0 TL';
+let h='',k=1,d=0;
+D.forEach((m,i)=>{if(m.p.length){d++;k*=m.p.length}h+=`<div class="bx"><div style="display:flex;gap:5px;margin-bottom:5px"><b style="background:#333;padding:3px 7px;border-radius:4px;font-size:12px">${m.n}</b><input class="ti" value="${m.a}" placeholder="Ev - Dep" oninput="D[${i}].a=this.value;sv()"></div><div class="g3">${['1','X','2'].map((s,j)=>`<div><input type="number" class="oi" value="${m.o[j]}" placeholder="${s}" oninput="D[${i}].o[${j}]=this.value;sv()"><button class="pb ${m.p.includes(s)?'on':''}" onclick="tg(${i},'${s}')">${s}</button></div>`).join('')}</div></div>`});
+document.getElementById('lst').innerHTML=h;document.getElementById('c3').innerText=d+'/15';document.getElementById('c1').innerText=d?k.toLocaleString('tr-TR'):0;document.getElementById('c2').innerText=d?(k*2).toLocaleString('tr-TR')+' TL':'0 TL';
 }
 function tg(i,s){let x=D[i].p.indexOf(s);x>-1?D[i].p.splice(x,1):D[i].p.push(s);sr(D[i].p);sv();ciz()}
 function analiz(){
-  let mk=Math.max(1,Math.floor((parseFloat(document.getElementById('mb').value)||2)/2));
-  let mx=parseInt(document.getElementById('mx').value)||0,ms=parseInt(document.getElementById('ms').value)||0,an=[];
-  D.forEach((m,i)=>{
-    let a=parseFloat(m.o[0]),b=parseFloat(m.o[1]),c=parseFloat(m.o[2]);
-    if(!isNaN(a)&&!isNaN(b)&&!isNaN(c)){
-      let y=(a+b+c)>40,ih=y?[{k:'1',p:a},{k:'X',p:b},{k:'2',p:c}]:[{k:'1',p:100/a},{k:'X',p:100/b},{k:'2',p:100/c}];
-      let xp=ih.find(z=>z.k==='X').p;ih.sort((u,v)=>v.p-u.p);
-      an.push({i,ih,f:ih[0].p-ih[1].p,xp,kl:false});
-    }
-  });
-  if(!an.length)return alert('Önce Bülten sekmesinden maçları indirin!');
-  an.forEach(x=>D[x.i].p=[x.ih[0].k]);
-  let cx=an.filter(x=>D[x.i].p.includes('X')).length;
-  [...an].sort((a,b)=>b.xp-a.xp).forEach(x=>{if(cx<mx&&!D[x.i].p.includes('X')){let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);k*2<=mk?D[x.i].p.push('X'):D[x.i].p=['X'];x.kl=true;cx++}});
-  let cs=0;
-  [...an].filter(x=>!x.kl).sort((a,b)=>b.ih[2].p-a.ih[2].p).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(cs<ms&&k*2<=mk&&D[x.i].p.length===1){D[x.i].p.push(x.ih[2].k);x.kl=true;cs++}});
-  [...an].sort((a,b)=>a.f-b.f).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(k*2<=mk&&D[x.i].p.length===1)D[x.i].p.push(x.ih[1].k)});
-  D.forEach(m=>sr(m.p));sv();ciz();
+let mk=Math.max(1,Math.floor((parseFloat(document.getElementById('mb').value)||2)/2)),mx=parseInt(document.getElementById('mx').value)||0,ms=parseInt(document.getElementById('ms').value)||0,an=[];
+D.forEach((m,i)=>{let a=parseFloat(m.o[0]),b=parseFloat(m.o[1]),c=parseFloat(m.o[2]);if(!isNaN(a)&&!isNaN(b)&&!isNaN(c)){let y=(a+b+c)>40,ih=y?[{k:'1',p:a},{k:'X',p:b},{k:'2',p:c}]:[{k:'1',p:100/a},{k:'X',p:100/b},{k:'2',p:100/c}],xp=ih.find(z=>z.k==='X').p;ih.sort((u,v)=>v.p-u.p);an.push({i,ih,f:ih[0].p-ih[1].p,xp,kl:false})}});
+if(!an.length)return alert('Önce Bülten sekmesinden maçları indirin!');
+an.forEach(x=>D[x.i].p=[x.ih[0].k]);
+let cx=an.filter(x=>D[x.i].p.includes('X')).length;
+[...an].sort((a,b)=>b.xp-a.xp).forEach(x=>{if(cx<mx&&!D[x.i].p.includes('X')){let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);k*2<=mk?D[x.i].p.push('X'):D[x.i].p=['X'];x.kl=true;cx++}});
+let cs=0;[...an].filter(x=>!x.kl).sort((a,b)=>b.ih[2].p-a.ih[2].p).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(cs<ms&&k*2<=mk&&D[x.i].p.length===1){D[x.i].p.push(x.ih[2].k);x.kl=true;cs++}});
+[...an].sort((a,b)=>a.f-b.f).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(k*2<=mk&&D[x.i].p.length===1)D[x.i].p.push(x.ih[1].k)});
+D.forEach(m=>sr(m.p));sv();ciz();
 }
 function aktar(){
-  let t=document.getElementById('txt').value.trim();if(!t)return;
-  let st=t.split('\n').map(s=>s.trim()).filter(s=>s.length>3),c=0;
-  for(let i=0;i<st.length&&c<15;i++){
-    let sy=st[i].match(/\d+([.,]\d+)?/g);
-    if(sy&&sy.length>=3){
-      let u=sy.slice(-3).map(n=>n.replace(',','.'));
-      let ad=st[i].replace(/^\d+[.)-\s]+/,'').replace(/\d{2}[:.]\d{2}/g,'');
-      u.forEach(s=>{ad=ad.replace(s,'').replace(s.replace('.',','),'')});
-      ad=ad.replace(/[%]/g,'').trim();
-      if(ad.length>2){D[c]={n:c+1,a:ad,o:u,p:[],s:''};c++}
-    }
-  }
-  if(!c)return alert('Maç ve oran bulunamadı.');
-  sv();ciz();cizS();gt(1,document.querySelector('.mn button'));
+let t=document.getElementById('txt').value.trim();if(!t)return;
+let st=t.split('\n').map(s=>s.trim()).filter(s=>s.length>3),c=0;
+for(let i=0;i<st.length&&c<15;i++){let sy=st[i].match(/\d+([.,]\d+)?/g);if(sy&&sy.length>=3){let u=sy.slice(-3).map(n=>n.replace(',','.'));let ad=st[i].replace(/^\d+[.)-\s]+/,'').replace(/\d{2}[:.]\d{2}/g,'');u.forEach(s=>{ad=ad.replace(s,'').replace(s.replace('.',','),'')});ad=ad.replace(/[%]/g,'').trim();if(ad.length>2){D[c]={n:c+1,a:ad,o:u,p:[],s:''};c++}}}
+if(!c)return alert('Maç ve oran bulunamadı.');sv();ciz();cizS();gt(1,document.querySelector('.mn button'));
 }
 function cizS(){
-  let h='',b=0;
-  D.forEach((m,i)=>{if(m.s)b++;h+=`<div class="bx fb"><div style="width:55%"><b>${m.n}.</b> ${m.a||'Maç '+m.n}</div><div style="display:flex;gap:4px;width:42%">${['1','X','2'].map(s=>`<button class="rb ${m.s===s?'on':''}" onclick="D[${i}].s=D[${i}].s==='${s}'?'':'${s}';sv();cizS()">${s}</button>`).join('')}</div></div>`});
-  document.getElementById('slst').innerHTML=h;document.getElementById('rd').innerText=b+'/15';cizK();
+let h='',b=0;D.forEach((m,i)=>{if(m.s)b++;h+=`<div class="bx fb"><div style="width:55%"><b>${m.n}.</b> ${m.a||'Maç '+m.n}</div><div style="display:flex;gap:4px;width:42%">${['1','X','2'].map(s=>`<button class="rb ${m.s===s?'on':''}" onclick="D[${i}].s=D[${i}].s==='${s}'?'':'${s}';sv();cizS()">${s}</button>`).join('')}</div></div>`});
+document.getElementById('slst').innerHTML=h;document.getElementById('rd').innerText=b+'/15';cizK();
 }
 function ikr(){
-  let hv=parseFloat(document.getElementById('hv').value)||0,z=document.getElementById('zr').value;
-  let b=z==='k'?[85,1400,15000,95000]:(z==='s'?[1,18,320,3100]:[12,180,2400,18000]),p=[0.38,0.22,0.18,0.22];
-  document.getElementById('ikrs').innerHTML=['15 Bilen','14 Bilen','13 Bilen','12 Bilen'].map((l,i)=>`<div class="fb" style="padding:7px 0;border-bottom:1px solid #2c2c2c"><span><b>${l}</b> (~${b[i]})</span><b>${Math.round((hv*p[i])/b[i]).toLocaleString('tr-TR')} TL</b></div>`).join('');
+let hv=parseFloat(document.getElementById('hv').value)||0,z=document.getElementById('zr').value,b=z==='k'?[85,1400,15000,95000]:(z==='s'?[1,18,320,3100]:[12,180,2400,18000]),p=[0.38,0.22,0.18,0.22];
+document.getElementById('ikrs').innerHTML=['15 Bilen','14 Bilen','13 Bilen','12 Bilen'].map((l,i)=>`<div class="fb" style="padding:7px 0;border-bottom:1px solid #2c2c2c"><span><b>${l}</b> (~${b[i]})</span><b>${Math.round((hv*p[i])/b[i]).toLocaleString('tr-TR')} TL</b></div>`).join('');
 }
 function kaydet(){
-  if(D.filter(m=>m.p.length).length<15)return alert('15 maçın hepsini seçin.');
-  let l=JSON.parse(localStorage.getItem('tak8'))||[];
-  l.unshift({t:new Date().toLocaleString('tr-TR'),k:document.getElementById('c1').innerText,f:document.getElementById('c2').innerText,m:JSON.parse(JSON.stringify(D))});
-  localStorage.setItem('tak8',JSON.stringify(l));cizK();alert('Kaydedildi!');
+if(D.filter(m=>m.p.length).length<15)return alert('15 maçın hepsini seçin.');
+let l=JSON.parse(localStorage.getItem('tak10'))||[];l.unshift({t:new Date().toLocaleString('tr-TR'),k:document.getElementById('c1').innerText,f:document.getElementById('c2').innerText,m:JSON.parse(JSON.stringify(D))});localStorage.setItem('tak10',JSON.stringify(l));cizK();alert('Kaydedildi!');
 }
 function cizK(){
-  let l=JSON.parse(localStorage.getItem('tak8'))||[];
-  document.getElementById('klst').innerHTML=l.length?l.map((k,i)=>{
-    let bl=0,oy=0;k.m.forEach((m,j)=>{if(D[j].s){oy++;if(m.p.includes(D[j].s))bl++}});
-    return `<div class="bx"><div class="fb" style="font-size:11px;color:#aaa"><span>${k.t}</span><span style="background:#00c853;color:#000;padding:2px 6px;border-radius:4px;font-weight:bold">Tutan: ${bl}/${oy}</span><span style="color:#ff5252" onclick="let a=JSON.parse(localStorage.getItem('tak8'));a.splice(${i},1);localStorage.setItem('tak8',JSON.stringify(a));cizK()">Sil</span></div><div style="margin-top:4px;font-size:13px"><b>${k.k} Kolon</b> - <span style="color:#00c853">${k.f}</span></div><div class="mg">${k.m.map((m,j)=>{let gs=D[j].s,cl=gs?(m.p.includes(gs)?'hit':'miss'):'';return `<div class="mc ${cl}">${m.a?m.a.slice(0,6):'M'+m.n}<b>${m.p.join('')}</b></div>`}).join('')}</div></div>`;
-  }).join(''):'Kayıtlı kupon yok.';
+let l=JSON.parse(localStorage.getItem('tak10'))||[];
+document.getElementById('klst').innerHTML=l.length?l.map((k,i)=>{let bl=0,oy=0;k.m.forEach((m,j)=>{if(D[j].s){oy++;if(m.p.includes(D[j].s))bl++}});return `<div class="bx"><div class="fb" style="font-size:11px;color:#aaa"><span>${k.t}</span><span style="background:#00c853;color:#000;padding:2px 6px;border-radius:4px;font-weight:bold">Tutan: ${bl}/${oy}</span><span style="color:#ff5252" onclick="let a=JSON.parse(localStorage.getItem('tak10'));a.splice(${i},1);localStorage.setItem('tak10',JSON.stringify(a));cizK()">Sil</span></div><div style="margin-top:4px;font-size:13px"><b>${k.k} Kolon</b> - <span style="color:#00c853">${k.f}</span></div><div class="mg">${k.m.map((m,j)=>{let gs=D[j].s,cl=gs?(m.p.includes(gs)?'hit':'miss'):'';return `<div class="mc ${cl}">${m.a?m.a.slice(0,6):'M'+m.n}<b>${m.p.join('')}</b></div>`}).join('')}</div></div>`}).join(''):'Kayıtlı kupon yok.';
 }
 function sifirla(){if(confirm('Sıfırlansın mı?')){D=Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:''}));sv();ciz();cizS()}}
 function gt(n,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.mn button').forEach(x=>x.classList.remove('on'));document.getElementById('p'+n).classList.add('act');b.classList.add('on')}
