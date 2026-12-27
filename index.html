@@ -17,7 +17,7 @@ header{background:#000;padding:12px;display:flex;justify-content:space-between;b
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
 .in{background:#121212;border:1px solid #444;color:#00c853;font-weight:bold;padding:7px;border-radius:5px;width:100%;text-align:center}
 .bt{width:100%;padding:10px;border:none;border-radius:7px;font-weight:bold;font-size:13px;margin-top:5px}
-.bl{background:#2979ff;color:#fff}.gr{background:#00c853;color:#000}.or{background:#ff9100;color:#000}.rd{background:#d32f2f;color:#fff}.wa{background:#25D366;color:#000}
+.bl{background:#2979ff;color:#fff}.gr{background:#00c853;color:#000}.or{background:#ff9100;color:#000}.rd{background:#d32f2f;color:#fff}.wa{background:#25D366;color:#000}.pr{background:#aa00ff;color:#fff}
 .ti{background:#2a2a2a;border:1px solid #444;color:#fff;padding:5px;border-radius:4px;width:100%}
 .lk{background:#2a2a2a;border:1px solid #444;color:#aaa;padding:5px 8px;border-radius:4px;font-size:13px}
 .lk.on{background:#ff9100;color:#000;border-color:#ff9100}
@@ -31,15 +31,17 @@ textarea{width:100%;height:110px;background:#1e1e1e;color:#fff;border:1px solid 
 .mg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
 .mc{background:#2a2a2a;padding:3px;border-radius:4px;text-align:center;font-size:10px}
 .mc b{display:block;color:#00c853}.hit{border:1px solid #00c853}.miss{border:1px solid #d32f2f}
+.f-col{background:#141414;padding:6px;border-radius:5px;margin-top:5px;font-family:monospace;font-size:12px;border:1px solid #333}
 .mn{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #333;display:flex;padding:7px 0}
 .mn button{flex:1;background:none;border:none;color:#888;font-size:10px}.mn button.on{color:#00c853;font-weight:bold}
 </style>
 </head>
 <body>
-<header><div class="logo">Toto<span>Analizlerim</span></div><span style="font-size:11px;color:#aaa" id="h-lbl">Pro v3</span></header>
+<header><div class="logo">Toto<span>Analizlerim</span></div><span style="font-size:11px;color:#aaa" id="h-lbl">Pro Final</span></header>
 <div id="p1" class="pg act">
 <div class="bx fb"><div>Kolon: <b id="c1">0</b></div><div>Tutar: <b id="c2">0 TL</b></div><div>Maç: <b id="c3">0/15</b></div></div>
-<div class="bx"><div class="g3" style="font-size:11px;color:#aaa;text-align:center"><div>Bütçe<input type="number" id="mb" class="in" value="128"></div><div>Min X<input type="number" id="mx" class="in" value="3"></div><div>Min Sürpriz<input type="number" id="ms" class="in" value="2"></div></div><button class="bt bl" onclick="analiz()">⚡ Filtre & Bütçeye Göre Üret</button><div style="display:flex;gap:5px"><button class="bt gr" onclick="kaydet()">💾 Kaydet</button><button class="bt wa" onclick="paylas()">📲 WhatsApp</button></div></div>
+<div class="bx"><div class="g3" style="font-size:11px;color:#aaa;text-align:center"><div>Bütçe<input type="number" id="mb" class="in" value="128"></div><div>Min X<input type="number" id="mx" class="in" value="3"></div><div>Min Sürpriz<input type="number" id="ms" class="in" value="2"></div></div><button class="bt bl" onclick="analiz()">⚡ Filtre & Bütçeye Göre Üret</button><div style="display:flex;gap:5px"><button class="bt pr" onclick="formulUret()">🧮 Formül İndirge</button><button class="bt gr" onclick="kaydet()">💾 Kaydet</button><button class="bt wa" onclick="paylas()">📲 WA</button></div></div>
+<div id="formul-kutu"></div>
 <div id="lst"></div><button class="bt rd" onclick="sifirla()">🗑️ Sıfırla</button>
 </div>
 <div id="p2" class="pg">
@@ -51,8 +53,8 @@ textarea{width:100%;height:110px;background:#1e1e1e;color:#fff;border:1px solid 
 <div id="p5" class="pg"><div id="karne"></div><div id="klst"></div></div>
 <div class="mn"><button class="on" onclick="gt(1,this)">📝<br>Oluştur</button><button onclick="gt(2,this)">📥<br>Bülten</button><button onclick="gt(3,this)">⚽<br>Sonuç</button><button onclick="gt(4,this)">💰<br>İkramiye</button><button onclick="gt(5,this)">🏆<br>Kuponlar</button></div>
 <script>
-let D=JSON.parse(localStorage.getItem('ta14'))||Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:'',l:false}));
-const sv=()=>localStorage.setItem('ta14',JSON.stringify(D));
+let D=JSON.parse(localStorage.getItem('ta15'))||Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:'',l:false}));
+const sv=()=>localStorage.setItem('ta15',JSON.stringify(D));
 const sr=a=>a.sort((x,y)=>({'1':1,'X':2,'2':3}[x]-{'1':1,'X':2,'2':3}[y]));
 
 function tuzakMi(o){
@@ -70,7 +72,7 @@ async function dosyadanCek(){
     if(j.hafta)document.getElementById('h-lbl').innerText=j.hafta;
     D=j.maclar.slice(0,15).map((x,i)=>({n:i+1,a:x[0],o:[x[1],x[2],x[3]],p:[],s:x[4]||'',l:false}));
     sv();ciz();cizS();gt(1,document.querySelector('.mn button'));
-    alert('Güncel bülten ve tuzak analizleri yüklendi!');
+    alert('Güncel bülten indirildi!');
   }catch(e){alert('bulten.json bulunamadı, 1 dk bekleyip deneyin.')}
 }
 function ciz(){
@@ -84,6 +86,7 @@ function ciz(){
 }
 function tg(i,s){if(D[i].l)return alert('Bu maç kilitli!');let x=D[i].p.indexOf(s);x>-1?D[i].p.splice(x,1):D[i].p.push(s);sr(D[i].p);sv();ciz()}
 function analiz(){
+  document.getElementById('formul-kutu').innerHTML='';
   let mk=Math.max(1,Math.floor((parseFloat(document.getElementById('mb').value)||2)/2)),mx=parseInt(document.getElementById('mx').value)||0,ms=parseInt(document.getElementById('ms').value)||0,an=[];
   D.forEach((m,i)=>{if(m.l)return;let a=parseFloat(m.o[0]),b=parseFloat(m.o[1]),c=parseFloat(m.o[2]);if(!isNaN(a)&&!isNaN(b)&&!isNaN(c)){let y=(a+b+c)>40,ih=y?[{k:'1',p:a},{k:'X',p:b},{k:'2',p:c}]:[{k:'1',p:100/a},{k:'X',p:100/b},{k:'2',p:100/c}],xp=ih.find(z=>z.k==='X').p;ih.sort((u,v)=>v.p-u.p);let f=ih[0].p-ih[1].p;if(tuzakMi(m.o))f-=15;an.push({i,ih,f,xp,kl:false})}});
   if(!an.length)return alert('Analiz edilecek kilitsiz maç yok.');
@@ -93,6 +96,16 @@ function analiz(){
   let cs=0;[...an].filter(x=>!x.kl).sort((a,b)=>b.ih[2].p-a.ih[2].p).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(cs<ms&&k*2<=mk&&D[x.i].p.length===1){D[x.i].p.push(x.ih[2].k);x.kl=true;cs++}});
   [...an].sort((a,b)=>a.f-b.f).forEach(x=>{let k=D.reduce((a,m)=>a*Math.max(1,m.p.length),1);if(k*2<=mk&&D[x.i].p.length===1)D[x.i].p.push(x.ih[1].k)});
   D.forEach(m=>sr(m.p));sv();ciz();
+}
+function formulUret(){
+  if(D.filter(m=>m.p.length).length<15)return alert('Önce 15 maçın tamamını işaretleyin!');
+  let hedef=Math.min(16,Math.max(4,Math.floor((parseFloat(document.getElementById('mb').value)||32)/2)));
+  let kolonlar=[];
+  for(let k=0;k<hedef;k++){
+    let tekKolon=D.map((m,idx)=>m.p[(k+idx)%m.p.length]);
+    kolonlar.push(`<div class="f-col"><b>K${k+1}:</b> ${tekKolon.join(' - ')}</div>`);
+  }
+  document.getElementById('formul-kutu').innerHTML=`<div class="bx"><div class="fb"><b>🧮 Formüllü Sistem (${hedef} Kolon = ${hedef*2} TL)</b><span style="color:#ff5252;cursor:pointer" onclick="document.getElementById('formul-kutu').innerHTML=''">Kapat</span></div><p style="font-size:11px;color:#aaa;margin-top:4px">Seçimleriniz dengeli dağıtılarak bütçenize indirgendi:</p>${kolonlar.join('')}</div>`;
 }
 function paylas(){
   let m=`🏆 *TotoAnalizlerim*\nKolon: ${document.getElementById('c1').innerText} | Tutar: ${document.getElementById('c2').innerText}\n\n`;
@@ -115,19 +128,19 @@ function ikr(){
 }
 function kaydet(){
   if(D.filter(m=>m.p.length).length<15)return alert('15 maçın hepsini seçin.');
-  let l=JSON.parse(localStorage.getItem('tak14'))||[];l.unshift({t:new Date().toLocaleString('tr-TR'),k:document.getElementById('c1').innerText,f:document.getElementById('c2').innerText,m:JSON.parse(JSON.stringify(D))});localStorage.setItem('tak14',JSON.stringify(l));cizK();alert('Kaydedildi!');
+  let l=JSON.parse(localStorage.getItem('tak15'))||[];l.unshift({t:new Date().toLocaleString('tr-TR'),k:document.getElementById('c1').innerText,f:document.getElementById('c2').innerText,m:JSON.parse(JSON.stringify(D))});localStorage.setItem('tak15',JSON.stringify(l));cizK();alert('Kaydedildi!');
 }
 function cizK(){
-  let l=JSON.parse(localStorage.getItem('tak14'))||[],topBl=0,enIyi=0;
+  let l=JSON.parse(localStorage.getItem('tak15'))||[],topBl=0,enIyi=0;
   let html=l.map((k,i)=>{
     let bl=0,oy=0;k.m.forEach((m,j)=>{if(D[j].s){oy++;if(m.p.includes(D[j].s))bl++}});
     topBl+=bl;if(bl>enIyi)enIyi=bl;
-    return `<div class="bx"><div class="fb" style="font-size:11px;color:#aaa"><span>${k.t}</span><span style="background:#00c853;color:#000;padding:2px 6px;border-radius:4px;font-weight:bold">Tutan: ${bl}/${oy}</span><span style="color:#ff5252" onclick="let a=JSON.parse(localStorage.getItem('tak14'));a.splice(${i},1);localStorage.setItem('tak14',JSON.stringify(a));cizK()">Sil</span></div><div style="margin-top:4px;font-size:13px"><b>${k.k} Kolon</b> - <span style="color:#00c853">${k.f}</span></div><div class="mg">${k.m.map((m,j)=>{let gs=D[j].s,cl=gs?(m.p.includes(gs)?'hit':'miss'):'';return `<div class="mc ${cl}">${m.a?m.a.slice(0,6):'M'+m.n}<b>${m.p.join('')}</b></div>`}).join('')}</div></div>`;
+    return `<div class="bx"><div class="fb" style="font-size:11px;color:#aaa"><span>${k.t}</span><span style="background:#00c853;color:#000;padding:2px 6px;border-radius:4px;font-weight:bold">Tutan: ${bl}/${oy}</span><span style="color:#ff5252" onclick="let a=JSON.parse(localStorage.getItem('tak15'));a.splice(${i},1);localStorage.setItem('tak15',JSON.stringify(a));cizK()">Sil</span></div><div style="margin-top:4px;font-size:13px"><b>${k.k} Kolon</b> - <span style="color:#00c853">${k.f}</span></div><div class="mg">${k.m.map((m,j)=>{let gs=D[j].s,cl=gs?(m.p.includes(gs)?'hit':'miss'):'';return `<div class="mc ${cl}">${m.a?m.a.slice(0,6):'M'+m.n}<b>${m.p.join('')}</b></div>`}).join('')}</div></div>`;
   }).join('');
   document.getElementById('karne').innerHTML=l.length?`<div class="bx fb"><div>Kupon: <b>${l.length}</b></div><div>Ort. İsabet: <b>${(topBl/l.length).toFixed(1)}</b></div><div>Rekor: <b>${enIyi}/15</b></div></div>`:'';
   document.getElementById('klst').innerHTML=l.length?html:'Kayıtlı kupon yok.';
 }
-function sifirla(){if(confirm('Sıfırlansın mı?')){D=Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:'',l:false}));sv();ciz();cizS()}}
+function sifirla(){if(confirm('Sıfırlansın mı?')){D=Array.from({length:15},(_,i)=>({n:i+1,a:'',o:['','',''],p:[],s:'',l:false}));sv();ciz();cizS();document.getElementById('formul-kutu').innerHTML=''}}
 function gt(n,b){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.mn button').forEach(x=>x.classList.remove('on'));document.getElementById('p'+n).classList.add('act');b.classList.add('on')}
 ciz();cizS();ikr();
 </script>
